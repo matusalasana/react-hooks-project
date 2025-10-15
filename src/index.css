@@ -50,3 +50,22 @@ button{
   gap: 10px;
   margin-top: 20px;
 }
+
+.tasksContainer{
+  display: flex;
+  flex-direction: column;
+  margin-top: 20px;
+  height: 300px;
+  overflow-y: auto;
+}
+
+.task{
+  background-color: rgb(10, 208, 222);
+  border-radius: 5px;
+  padding: 10px;
+  margin: 5px;
+  width: 300px;
+  text-align: left;
+  color: white;
+  font-size: large;
+}

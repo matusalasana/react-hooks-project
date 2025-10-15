@@ -2,14 +2,14 @@ import { useRef, useState } from "react";
 
 function Todo() {
   
-  const [task, setTask] = useState<null | string>();
+  const [task, setTask] = useState<string[]>([]);
   const inputRef = useRef<HTMLInputElement>(null);
 
-  const handleClick = () => {
-    if (inputRef.current !== null) 
-       return ( 
-            setTask(inputRef.current.value),
-            inputRef.current?.value==null)
+  const handleAdd = () => {
+    if (inputRef.current && inputRef.current.value.trim() !== "") 
+        setTask([...task,inputRef.current.value]),
+        inputRef.current.value = "";
+
   };
 
   return (
@@ -24,12 +24,14 @@ function Todo() {
                 <input placeholder="type here" ref={inputRef} type="text" />
             </div>
             <div>
-            <button onClick={handleClick}>Add</button>
+            <button onClick={handleAdd}>Add</button>
             </div>
         </div>
 
-        <div className="taskContainer">
-            <p>{task}</p>
+        <div className="tasksContainer">
+            {task?.map((text) => (
+                <div className="task">{text}</div>
+            ))}
         </div>
 
     </div>
